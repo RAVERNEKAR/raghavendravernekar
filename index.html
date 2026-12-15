@@ -6,6 +6,540 @@
   <title>Error Page V02 | Colorlib</title>
   
   	<link rel="stylesheet" href="css/style.css">
+  <style>/* error-page-02 - Colorlib
+ * Every style this snippet uses, and nothing else. No framework, no build step.
+ */
+
+/* Keeps a host page's framework base styles (Bootstrap's reboot) off this
+   snippet: every element starts from the browser default, then this sheet
+   styles it. On its own page it changes nothing. */
+:where(html) :is(html,body,div,span,p,a,h1,h2,h3,h4,h5,h6,label,input,select,option,optgroup,textarea,button,form,fieldset,legend,ul,ol,li,dl,dt,dd,figure,figcaption,section,article,header,footer,nav,main,aside,strong,b,em,i,small,sub,sup,blockquote,pre,code,picture,progress,output,summary,details,address,abbr,mark), :is(html, body) {
+  all: revert;
+}
+:where(html) input::-webkit-datetime-edit,
+:where(html) input::-webkit-datetime-edit-fields-wrapper,
+:where(html) input::-webkit-datetime-edit-text,
+:where(html) input::-webkit-datetime-edit-month-field,
+:where(html) input::-webkit-datetime-edit-day-field,
+:where(html) input::-webkit-datetime-edit-year-field {
+  all: revert;
+}
+/* Chrome maps the hidden attribute to display:none below author styles, so the
+   revert above would show every hidden element. Put it back at the weight of
+   one class: the snippet's own class rules can still override it, as they
+   could the browser default. */
+:where(html) [hidden]:where(:not([hidden="until-found" i])) {
+  display: none;
+}
+:where(html) :is(img, svg) {
+  vertical-align: revert;
+}
+:where(html) :is(img, table, thead, tbody, tfoot, tr, th, td, caption, hr, iframe, video) {
+  box-sizing: revert;
+}
+:where(html) img {
+  border-style: revert;
+}
+:where(html) table {
+  border-collapse: revert;
+  caption-side: revert;
+}
+:where(html) caption {
+  padding-top: revert;
+  padding-bottom: revert;
+  color: revert;
+  text-align: revert;
+}
+:where(html) th {
+  text-align: revert;
+}
+:where(html) :is(thead, tbody, tfoot, tr, td, th) {
+  border-color: revert;
+  border-style: revert;
+  border-width: revert;
+}
+:where(html) hr {
+  margin: revert;
+  color: revert;
+  background-color: revert;
+  border: revert;
+  opacity: revert;
+  height: revert;
+  overflow: revert;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/outfit-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/outfit-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/outfit-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/outfit-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/outfit-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/outfit-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/outfit-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/outfit-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fonts/outfit-800-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fonts/outfit-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.cl-icon {
+  height: 1em;
+  width: auto;
+  fill: currentColor;
+  display: inline-block;
+}
+
+body {
+  margin: 0;
+  background: #0b0d2a;
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.cl-error02 {
+  --cl-error02-ink: #f3f1ff;
+  --cl-error02-muted: #bdb8e6;
+  --cl-error02-accent: #ffd166;
+  --cl-error02-violet: #b7a6ff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--cl-error02-ink);
+  font-size: 16px;
+  line-height: 1.6;
+  background: radial-gradient(60% 50% at 80% 40%, rgba(123, 92, 255, .28), transparent 70%),
+    radial-gradient(50% 45% at 10% 100%, rgba(255, 111, 125, .18), transparent 70%),
+    linear-gradient(160deg, #0b0d2a 0%, #151245 55%, #231552 100%);
+}
+
+.cl-error02 *,
+.cl-error02 *::before,
+.cl-error02 *::after {
+  box-sizing: border-box;
+}
+
+:where(.cl-error02) a {
+  color: inherit;
+}
+
+.cl-error02 :focus-visible {
+  outline: 3px solid var(--cl-error02-accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.cl-error02__stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #d9d3ff, transparent),
+    radial-gradient(1px 1px at 240px 180px, #fff, transparent),
+    radial-gradient(1px 1px at 300px 40px, #fff, transparent);
+  background-size: 320px 220px;
+  opacity: .7;
+  animation: cl-error02-drift 120s linear infinite;
+}
+
+@keyframes cl-error02-drift {
+  to {
+    background-position: -320px 220px;
+  }
+}
+
+.cl-error02__bar {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 26px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cl-error02__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.cl-error02__nav {
+  display: flex;
+  gap: 4px;
+}
+
+.cl-error02__nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--cl-error02-muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .15s, background-color .15s;
+}
+
+.cl-error02__nav a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+}
+
+.cl-error02__main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px) 24px clamp(40px, 6vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.cl-error02__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 6px 14px;
+  border: 1px solid rgba(183, 166, 255, .35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .05);
+  color: var(--cl-error02-violet);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.cl-error02__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff6b8b;
+  box-shadow: 0 0 0 4px rgba(255, 107, 139, .2);
+}
+
+.cl-error02__title {
+  margin: 0 0 18px;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -.02em;
+}
+
+.cl-error02__text {
+  margin: 0 0 32px;
+  max-width: 32em;
+  color: var(--cl-error02-muted);
+  font-size: 18px;
+}
+
+.cl-error02__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-bottom: 40px;
+}
+
+.cl-error02__primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--cl-error02-accent);
+  color: #1b1440;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  box-shadow: 0 10px 30px -8px rgba(255, 209, 102, .55);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.cl-error02__primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -8px rgba(255, 209, 102, .7);
+}
+
+.cl-error02__primary svg {
+  transition: transform .2s;
+}
+
+.cl-error02__primary:hover svg {
+  transform: translateX(3px);
+}
+
+.cl-error02__ghost {
+  color: var(--cl-error02-ink);
+  font-weight: 600;
+  text-underline-offset: 5px;
+  text-decoration-color: rgba(183, 166, 255, .6);
+}
+
+.cl-error02__ghost:hover {
+  text-decoration-color: currentColor;
+}
+
+.cl-error02__popular-title {
+  margin: 0 0 12px;
+  color: var(--cl-error02-muted);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.cl-error02__chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cl-error02__chips a {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid rgba(183, 166, 255, .3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .04);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .15s, border-color .15s;
+}
+
+.cl-error02__chips a:hover {
+  background: rgba(183, 166, 255, .16);
+  border-color: var(--cl-error02-violet);
+}
+
+.cl-error02__scene {
+  position: relative;
+}
+
+.cl-error02__svg {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.cl-error02__astro {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: cl-error02-float 7s ease-in-out infinite;
+}
+
+.cl-error02__page {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: cl-error02-away 9s ease-in-out infinite;
+}
+
+.cl-error02__planet {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: cl-error02-bob 11s ease-in-out infinite;
+}
+
+.cl-error02__twinkle {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: cl-error02-twinkle 3s ease-in-out infinite;
+}
+
+.cl-error02__twinkle--late {
+  animation-delay: 1.4s;
+}
+
+.cl-error02__beacon {
+  animation: cl-error02-blink 2s steps(1) infinite;
+}
+
+@keyframes cl-error02-float {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translate(-6px, -16px) rotate(-2deg);
+  }
+}
+
+@keyframes cl-error02-away {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(10px, -12px) rotate(10deg);
+  }
+}
+
+@keyframes cl-error02-bob {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes cl-error02-twinkle {
+  50% {
+    transform: scale(.4);
+    opacity: .4;
+  }
+}
+
+@keyframes cl-error02-blink {
+  50% {
+    fill-opacity: .25;
+  }
+}
+
+@media (max-width: 860px) {
+  .cl-error02__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cl-error02__scene {
+    order: -1;
+    max-width: 360px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .cl-error02__bar {
+    padding: 18px 16px 0;
+  }
+
+  .cl-error02__nav a:not(:first-child) {
+    display: none;
+  }
+
+  .cl-error02__main {
+    padding: 8px 16px 40px;
+  }
+
+  .cl-error02__scene {
+    max-width: 260px;
+  }
+
+  .cl-error02__text {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-error02__stars,
+  .cl-error02__astro,
+  .cl-error02__page,
+  .cl-error02__planet,
+  .cl-error02__twinkle,
+  .cl-error02__beacon {
+    animation: none;
+  }
+
+  .cl-error02__astro {
+    transform: rotate(-6deg);
+  }
+
+  .cl-error02 *,
+  .cl-error02 *::before,
+  .cl-error02 *::after {
+    transition: none !important;
+  }
+}
+</style>
 </head>
 <body>
   <div class="cl-error02">
